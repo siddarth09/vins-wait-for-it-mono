@@ -3,7 +3,12 @@
 Monocular visual-inertial odometry with **VINS-Mono** on our recorded ROS 1 bags, using
 **camera_array cam2** and the **`/imu/imu_compensated`** IMU, on **Ubuntu 24.04 + ROS 2 Jazzy**.
 
-This README is the complete setup guide. You only need it and the bag files. Copy the blocks in order.
+This repository contains the setup guide and recorded experiment artifacts; the VINS-Mono
+implementation is the pinned upstream repository in section 1.
+
+**New results:** [Merged-bag baseline experiment (2026-12-09)](#10-merged-bag-baseline-experiment-2026-12-09)
+ · [English report (PDF)](results/2026-12-09-merged-bag-baseline/report.pdf)
+ · [Recorded outputs and logs](results/2026-12-09-merged-bag-baseline/).
 
 ## Contents
 1. [Which VINS-Mono repo](#1-which-vins-mono-repo)
@@ -15,6 +20,7 @@ This README is the complete setup guide. You only need it and the bag files. Cop
 7. [Outputs](#7-outputs)
 8. [Calibration details](#8-calibration-details)
 9. [Known issues and notes](#9-known-issues-and-notes)
+10. [Merged-bag baseline experiment (2026-12-09)](#10-merged-bag-baseline-experiment-2026-12-09)
 
 ---
 
@@ -43,12 +49,13 @@ only. Use this community ROS 2 port:
 
 - Ubuntu 24.04
 - [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) (`ros-jazzy-desktop`, which includes RViz2)
-- About 3 GB free disk space
+- Additional disk space for source, dependencies, build outputs and data. The merged ROS 2 bag alone is 2.46 GiB; the original ROS 1 recordings are substantially larger.
 
 ```bash
 sudo apt update
 sudo apt install -y git python3-venv python3-colcon-common-extensions python3-rosdep \
   libceres-dev libgoogle-glog-dev libeigen3-dev libopencv-dev libboost-dev \
+  libboost-filesystem-dev libboost-program-options-dev libboost-system-dev \
   ros-jazzy-cv-bridge ros-jazzy-image-transport ros-jazzy-tf2-ros ros-jazzy-rviz2
 ```
 
@@ -407,7 +414,13 @@ The build should end with `Summary: 7 packages finished`.
 
 ## 5. Convert the ROS 1 bags to ROS 2
 
-The bags are ROS 1 and too big for git. Download them from **TODO: add shared drive link** into `$PROJ/bags/`:
+**Already have the merged ROS 2 bag?** Download the complete
+[`all_bags` folder](https://drive.google.com/drive/folders/1r3Xa_wXCNvud80VFpjIQeHTXx6BkdPDO)
+and keep `all_bags.db3` and `metadata.yaml` together. Skip this conversion section and
+use the reproduction instructions in [section 10](#10-merged-bag-baseline-experiment-2026-12-09).
+
+The commands below apply only to the original ROS 1 recordings, which are not included
+in this repository. If you have those files, place them in `$PROJ/bags/`, for example:
 
 ```
 bags/2023-03-14-12-12-59_31b.bag   # 5.7 GB, 17 s
@@ -498,7 +511,10 @@ VINS writes to `/tmp/vins_output/`, set by `output_path` in the config. **It ove
 | File | Contents |
 |---|---|
 | `vins_result_no_loop.csv` | VIO poses: `t_ns, x, y, z, qw, qx, qy, qz, vx, vy, vz` |
-| `vins_result_loop.csv` | Poses after loop closure (keyframes only), same format |
+| `vins_result_loop.csv` | Pose-graph keyframe estimates: `t_ns, x, y, z, qw, qx, qy, qz` (8 columns) |
+
+The loop-named CSV can contain keyframes even without an accepted loop closure.
+Its presence is not evidence that a loop was verified.
 
 ```bash
 mkdir -p $PROJ/results/31b && cp /tmp/vins_output/vins_result_*.csv $PROJ/results/31b/
@@ -541,3 +557,160 @@ and extrinsics, and rebuild `config_pkg`.
 - **`git apply` fails:** make sure you're at the exact commit in §1 with no other edits
   (`git status` is clean), and that you copied the whole patch block.
 - **Ceres errors about `local_parameterization.h`:** the patch wasn't applied (§3).
+
+---
+
+## 10. Merged-Bag Baseline Experiment (2026-12-09)
+
+**Takeaway:** the merged bag was played to completion and VIO poses were produced near
+the end of the input. However, **four adjacent VIO pose steps exceeded 1 m**. This run
+does not establish stable or accurate localization, and it is not evidence that merging
+the bags fixed the previously reported tracking problems.
+
+[Read the English report (PDF)](results/2026-12-09-merged-bag-baseline/report.pdf)
+ · [Download the VIO CSV](results/2026-12-09-merged-bag-baseline/vins_result_no_loop.csv)
+ · [Inspect the machine-readable summary](results/2026-12-09-merged-bag-baseline/summary.json)
+
+![Estimated VIO trajectory and pose-graph keyframes, with estimated height over sensor time. No ground truth is plotted.](results/2026-12-09-merged-bag-baseline/trajectory.png)
+
+### Dataset and protocol
+
+- **Input:** one merged ROS 2 SQLite bag, `all_bags.db3`, containing the four source
+  recordings ending in `_31b`, `_32`, `_33`, and `_34`.
+- **Data access:** download both files from the
+  [shared merged-bag folder](https://drive.google.com/drive/folders/1r3Xa_wXCNvud80VFpjIQeHTXx6BkdPDO).
+  The 2.46 GiB bag is **not** committed to GitHub. Its recorded SHA-256 and full source
+  filenames are in [dataset.json](results/2026-12-09-merged-bag-baseline/dataset.json).
+- **Topics:** 2,250 images on `/camera_array/cam2/image_raw` at 20 Hz
+  (720 x 540, `bgr8`), and 22,507 messages on `/imu/imu_compensated` at 200 Hz.
+  The recorded bag duration is **112.529886822 s**.
+- **Implementation:** the pinned `b83b9b67980b790c6481e75851c5956c80a63e9a`
+  ROS 2 port, with the Ceres 2.2, launch-argument and CSV timestamp patch documented above.
+- **Configuration:** the README baseline calibration and noise settings,
+  feature-publication target **10 Hz**, loop closure enabled, and no previously
+  loaded pose graph. This is **not** a reproduction of an earlier tuned 20 Hz run.
+- **Execution:** one continuous **1.0x** playback, with no ROS node restart between
+  source clips, on ARM64 Ubuntu 24.04 / ROS 2 Jazzy. RViz was disabled.
+  The effective resource limits were **2 CPU cores and 3 GiB RAM**.
+- **Scope:** one completed 5 s smoke run followed by one full baseline playback;
+  no parameter sweep, repeated-trial reliability study, ground-truth evaluation
+  or matched comparison with the paper's benchmark was performed.
+
+### Recorded results
+
+| Measurement | Observed result |
+|---|---|
+| Full input playback | Completed; player exit code 0 |
+| Playback wall time | 112.88 s at requested rate 1.0x |
+| Valid VIO poses | 1,112 |
+| First / last VIO pose, relative to bag start | 1.33 s / 112.43 s |
+| First-to-last VIO output span | 111.10 s |
+| Largest adjacent VIO position step | 1.211 m over 0.100 s, at approximately 43.23 s |
+| Adjacent VIO steps above the group's 1 m warning criterion | 4 |
+| Reset or node-crash evidence during playback | Not observed |
+| Geometrically verified loop-optimization evidence in this run's logs | Not observed; exact closure count is not measured |
+| Overall recorded status | `completed_with_shutdown_anomalies` |
+
+The output span is **not** proof that every input message was processed or that tracking
+was continuously correct. The VIO CSV's summed path length is 109.38 m and its start-to-end
+displacement is 33.37 m; these are **estimates, not localization errors or measured travel
+distances**. Pose corrections and jumps can make summed distances physically misleading.
+
+### Large adjacent-pose steps
+
+| Time from bag start (s) | VIO position step (m) | Timestamp interval (s) |
+|---|---|---|
+| 43.13 | 1.090 | 0.100 |
+| 43.23 | 1.211 | 0.100 |
+| 60.33 | 1.205 | 0.100 |
+| 65.13 | 1.128 | 0.100 |
+
+The **1 m criterion is a project-specific warning/failure indicator**, not a universal
+accuracy threshold. These events must be reported even though playback reached the end.
+Their cause has not been isolated. Input inspection found no duplicate or backward
+sensor-header timestamps, no header gaps above three nominal sampling periods, and
+no non-finite IMU measurements; that alone does not establish correct timing,
+calibration or estimator behavior.
+
+### Loop-closure interpretation
+
+The plot's orange curve and `vins_result_loop.csv` contain **pose-graph keyframes**.
+They do not, by themselves, prove that a geometrically verified loop closure occurred.
+This run's logs contain no observed `optimize pose graph` marker, so an exact closure
+count is not reported. This observation **does not contradict the loop closure reported
+in our teammate's earlier demo**, which is a different run.
+
+The pose-graph CSV contains 272 keyframes, while the VIO CSV contains 1,112 poses.
+A shorter keyframe path must not be presented as a measured reduction in drift or error.
+No reference trajectory is available in this two-topic input.
+
+### Shutdown anomalies, separate from playback
+
+After playback and the bounded output-drain period, the runner intentionally stopped
+its own processes. The following unresolved cleanup issues were recorded:
+
+| Node | Recorded termination after intentional stop |
+|---|---|
+| `feature_tracker` | Required escalation through SIGINT and SIGTERM to SIGKILL; return code -9 |
+| `vins_estimator` | SIGABRT after SIGINT; return code -6 |
+| `pose_graph` | SIGABRT after SIGINT; return code -6 |
+
+These are **not crashes during input playback**, but they are not clean shutdowns either.
+The playback-completion result must not hide these process-lifecycle problems.
+
+### Downloadable evidence
+
+| Artifact | Contents |
+|---|---|
+| [English report](results/2026-12-09-merged-bag-baseline/report.pdf) | Two-page overview, actual plot, jump details, methods and limitations |
+| [VIO CSV](results/2026-12-09-merged-bag-baseline/vins_result_no_loop.csv) | Unmodified numerical output; 11 columns as documented in section 7 |
+| [Pose-graph CSV](results/2026-12-09-merged-bag-baseline/vins_result_loop.csv) | Unmodified keyframe output; 8 columns, not proof of loop closure |
+| [Summary](results/2026-12-09-merged-bag-baseline/summary.json) and [interpretation](results/2026-12-09-merged-bag-baseline/interpretation.json) | Output metrics, jump events and evidence boundaries |
+| [Run manifest](results/2026-12-09-merged-bag-baseline/run.json) and [logs](results/2026-12-09-merged-bag-baseline/logs/) | Recorded process states, termination phases and runtime evidence |
+| [Configuration](results/2026-12-09-merged-bag-baseline/effective_config.yaml) | Recorded estimator parameters; only output directories normalized for reuse |
+| [Input inspection](results/2026-12-09-merged-bag-baseline/input_quality.json), [dataset identity](results/2026-12-09-merged-bag-baseline/dataset.json) and [environment](results/2026-12-09-merged-bag-baseline/experiment_provenance.json) | Topic counts, timestamp checks, dataset SHA-256 and software/resource details |
+
+The public export normalizes machine-specific paths and omits process IDs. Numerical
+CSV data, observed metrics and termination results are unchanged. Configuration hashes
+recorded during execution refer to the original local files, not to the path-normalized
+public configuration.
+
+### Reproduce the experiment
+
+First complete the pinned source checkout, compatibility patch and cam2 configuration
+in sections 1-4. On memory-constrained machines, the five runtime packages can be built
+serially from the ROS workspace:
+
+```bash
+cd "$PROJ/ros2_ws"
+source /opt/ros/jazzy/setup.bash
+MAKEFLAGS=-j1 CMAKE_BUILD_PARALLEL_LEVEL=1 \
+  colcon build --packages-select config_pkg camera_model feature_tracker vins_estimator pose_graph \
+  --executor sequential --cmake-args -DCMAKE_BUILD_TYPE=Release
+```
+
+An initial parallel build exceeded this experiment environment's memory limit; the
+serial build succeeded. That was a build-resource issue, not an estimator result.
+
+From a clone of **this fork**, with the installed ROS workspace sourced:
+
+```bash
+sudo apt install -y python3-matplotlib python3-yaml
+source /opt/ros/jazzy/setup.bash
+source "$PROJ/ros2_ws/install/setup.bash"
+
+# Download the whole all_bags folder, including metadata.yaml.
+BAG=/absolute/path/to/all_bags
+
+# Use a fresh output directory for each run; existing directories are not overwritten.
+python3 tools/run_experiment.py --bag "$BAG" --out results/local-runs/smoke-001 --duration 5
+python3 tools/run_experiment.py --bag "$BAG" --out results/local-runs/full-001
+```
+
+The [runner](tools/run_experiment.py) uses isolated ROS discovery, waits for compatible
+endpoints, starts playback at 1.0x, captures logs and CSVs, and records shutdown anomalies.
+Its [analyzer](tools/analyze_run.py) produces a summary and trajectory plot. The
+[input inspector](tools/input_quality.py) checks the merged bag and can be run separately.
+These utilities support reproduction; they are not a new VINS-Mono algorithm.
+Results from a different machine or run may differ.
+

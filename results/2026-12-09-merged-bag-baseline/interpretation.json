@@ -1,0 +1,30 @@
+{
+  "project_warning_criterion_m": 1.0,
+  "criterion_note": "The group previously used a consecutive-pose step above 1 m as a warning/failure indicator. This is not a universal accuracy threshold.",
+  "step_count_above_criterion": 4,
+  "steps_above_criterion": [
+    {
+      "bag_seconds": 43.12674038,
+      "distance_m": 1.089733303611484,
+      "delta_time_s": 0.1
+    },
+    {
+      "bag_seconds": 43.22674038,
+      "distance_m": 1.2109865981917391,
+      "delta_time_s": 0.1
+    },
+    {
+      "bag_seconds": 60.32674038,
+      "distance_m": 1.2048511534210364,
+      "delta_time_s": 0.1
+    },
+    {
+      "bag_seconds": 65.12674038,
+      "distance_m": 1.1280670184434958,
+      "delta_time_s": 0.1
+    }
+  ],
+  "first_vio_pose_bag_seconds": 1.32674038,
+  "last_vio_pose_bag_seconds": 112.426739356,
+  "interpretation": "Full input playback and trajectory output to the end do not establish stable or accurate localization. This run has a >1 m consecutive-pose jump, no logged reset during playback, and no observed verified-loop optimization marker. Root cause and ground-truth accuracy are unverified. Intentional-stop anomalies are reported separately in summary.json."
+}

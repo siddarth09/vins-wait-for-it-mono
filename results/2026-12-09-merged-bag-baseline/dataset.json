@@ -1,0 +1,64 @@
+{
+  "shared_folder_url": "https://drive.google.com/drive/folders/1r3Xa_wXCNvud80VFpjIQeHTXx6BkdPDO",
+  "source_manifest_url": "https://drive.google.com/uc?export=download&id=1WVINe2UqM7c7gb_VgQ-ZOFmB0iF9I8GB",
+  "files": [
+    {
+      "filename": "metadata.yaml",
+      "role": "ROS 2 bag metadata; download alongside all_bags.db3"
+    },
+    {
+      "filename": "all_bags.db3",
+      "role": "Merged ROS 2 SQLite bag",
+      "bytes": 2636283904,
+      "sha256": "ddaf98aeb2e788c8056f171c465753f666c8a877e3d3a3956fdbcc04842af2bc"
+    }
+  ],
+  "source_ros1_files": [
+    {
+      "filename": "2023-03-14-12-12-59_31b.bag",
+      "recording": "31b",
+      "bytes": 5719439241
+    },
+    {
+      "filename": "2023-03-14-12-13-30_32.bag",
+      "recording": "32",
+      "bytes": 10739527144
+    },
+    {
+      "filename": "2023-03-14-12-14-02_33.bag",
+      "recording": "33",
+      "bytes": 10736744240
+    },
+    {
+      "filename": "2023-03-14-12-14-34_34.bag",
+      "recording": "34",
+      "bytes": 10736813140
+    }
+  ],
+  "duration_s": 112.529886822,
+  "message_count": 24757,
+  "topics": [
+    {
+      "name": "/imu/imu_compensated",
+      "type": "sensor_msgs/msg/Imu",
+      "count": 22507,
+      "nominal_frequency_hz": 200,
+      "measured_mean_header_frequency_hz": 199.99999466808868
+    },
+    {
+      "name": "/camera_array/cam2/image_raw",
+      "type": "sensor_msgs/msg/Image",
+      "count": 2250,
+      "nominal_frequency_hz": 20,
+      "measured_mean_header_frequency_hz": 20.0,
+      "image": {
+        "width": 720,
+        "height": 540,
+        "encoding": "bgr8",
+        "frame_id": "cam_2_optical_frame"
+      }
+    }
+  ],
+  "ground_truth": "No ground-truth topic or reference trajectory is supplied; these data do not validate localization accuracy.",
+  "publication_note": "The dataset and raw camera images are not included in this repository. The shared folder contains both required bag files. Byte count and SHA256 are the actual recorded download values for all_bags.db3, not a new measurement."
+}

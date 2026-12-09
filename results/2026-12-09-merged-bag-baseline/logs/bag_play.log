@@ -1,0 +1,4 @@
+[INFO] [1796840119.126641067] [rosbag2_storage]: Opened database '$EXPERIMENT_ROOT/data/all_bags/all_bags.db3' for READ_ONLY.
+[INFO] [1796840119.126783233] [rosbag2_player]: Set rate to 1
+[INFO] [1796840119.132131324] [rosbag2_player]: Playback until timestamp: -1
+[INFO] [1796840119.167440954] [rosbag2_player]: Resuming play.

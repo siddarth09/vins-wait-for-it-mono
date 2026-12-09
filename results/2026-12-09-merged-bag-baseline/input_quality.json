@@ -1,0 +1,51 @@
+{
+  "database_bytes": 2636283904,
+  "topics": [
+    {
+      "name": "/imu/imu_compensated",
+      "type": "sensor_msgs/msg/Imu",
+      "count": 22507,
+      "first_bag_timestamp_ns": 1678810394000280932,
+      "last_bag_timestamp_ns": 1678810506530167754,
+      "first_header_timestamp_ns": 1678810393997018388,
+      "last_header_timestamp_ns": 1678810506527021388,
+      "header_duration_seconds": 112.530003,
+      "mean_header_rate_hz": 199.99999466808868,
+      "maximum_bag_gap_seconds": 0.01006373,
+      "maximum_header_gap_seconds": 0.005006,
+      "duplicate_header_timestamps": 0,
+      "backwards_headers_in_playback_order": 0,
+      "backwards_bag_timestamps_in_storage_order": 0,
+      "header_gaps_above_three_nominal_periods": [],
+      "imu": {
+        "frame_id": "imu",
+        "nonfinite_messages": 0,
+        "maximum_acceleration_norm_m_s2": 20.221235611747296,
+        "maximum_angular_velocity_norm_rad_s": 0.3908378024518204
+      }
+    },
+    {
+      "name": "/camera_array/cam2/image_raw",
+      "type": "sensor_msgs/msg/Image",
+      "count": 2250,
+      "first_bag_timestamp_ns": 1678810394032122545,
+      "last_bag_timestamp_ns": 1678810506481577526,
+      "first_header_timestamp_ns": 1678810394027021388,
+      "last_header_timestamp_ns": 1678810506477021388,
+      "header_duration_seconds": 112.45,
+      "mean_header_rate_hz": 20.0,
+      "maximum_bag_gap_seconds": 0.054540026,
+      "maximum_header_gap_seconds": 0.050003,
+      "duplicate_header_timestamps": 0,
+      "backwards_headers_in_playback_order": 0,
+      "backwards_bag_timestamps_in_storage_order": 0,
+      "header_gaps_above_three_nominal_periods": [],
+      "image": {
+        "width": 720,
+        "height": 540,
+        "encoding": "bgr8",
+        "frame_id": "cam_2_optical_frame"
+      }
+    }
+  ]
+}
