@@ -1,0 +1,386 @@
+{
+  "started_utc": "2026-12-09T18:15:18.611892+00:00",
+  "bag": "$EXPERIMENT_ROOT/data/all_bags",
+  "out": "results/2026-12-09-merged-bag-baseline",
+  "requested_duration_s": null,
+  "playback_rate": 1.0,
+  "playback_state": "completed_full_bag",
+  "processes": {
+    "feature_tracker": {
+      "command": [
+        "/usr/bin/stdbuf",
+        "-oL",
+        "-eL",
+        "$WORKSPACE/install/feature_tracker/lib/feature_tracker/feature_tracker",
+        "--ros-args",
+        "-r",
+        "__node:=feature_tracker",
+        "-r",
+        "__ns:=/feature_tracker",
+        "-p",
+        "config_file:=\"results/2026-12-09-merged-bag-baseline/effective_config.yaml\"",
+        "-p",
+        "vins_folder:=\"$WORKSPACE/install/config_pkg/share/config_pkg/config/../\""
+      ],
+      "started_utc": "2026-12-09T18:15:18.757237+00:00",
+      "started_elapsed_s": 0.14535115000035148,
+      "returncode": -9,
+      "shutdown_signals": [
+        "SIGINT",
+        "SIGTERM",
+        "SIGKILL"
+      ],
+      "exit_observed_utc": "2026-12-09T18:17:28.236551+00:00",
+      "exit_phase": "intentional_shutdown",
+      "wall_s": 129.4793567339948,
+      "termination_signal": "SIGKILL"
+    },
+    "vins_estimator": {
+      "command": [
+        "/usr/bin/stdbuf",
+        "-oL",
+        "-eL",
+        "$WORKSPACE/install/vins_estimator/lib/vins_estimator/vins_estimator",
+        "--ros-args",
+        "-r",
+        "__node:=vins_estimator",
+        "-r",
+        "__ns:=/vins_estimator",
+        "-p",
+        "config_file:=\"results/2026-12-09-merged-bag-baseline/effective_config.yaml\"",
+        "-p",
+        "vins_folder:=\"$WORKSPACE/install/config_pkg/share/config_pkg/config/../\""
+      ],
+      "started_utc": "2026-12-09T18:15:18.758468+00:00",
+      "started_elapsed_s": 0.14658077599597163,
+      "returncode": -6,
+      "shutdown_signals": [
+        "SIGINT"
+      ],
+      "exit_observed_utc": "2026-12-09T18:17:28.238461+00:00",
+      "exit_phase": "intentional_shutdown",
+      "wall_s": 129.4799975690039,
+      "termination_signal": "SIGABRT"
+    },
+    "pose_graph": {
+      "command": [
+        "/usr/bin/stdbuf",
+        "-oL",
+        "-eL",
+        "$WORKSPACE/install/pose_graph/lib/pose_graph/pose_graph",
+        "--ros-args",
+        "-r",
+        "__node:=pose_graph",
+        "-r",
+        "__ns:=/pose_graph",
+        "-p",
+        "config_file:=\"results/2026-12-09-merged-bag-baseline/effective_config.yaml\"",
+        "-p",
+        "support_file:=\"$WORKSPACE/install/config_pkg/share/config_pkg/support_files\"",
+        "-p",
+        "visualization_shift_x:=0",
+        "-p",
+        "visualization_shift_y:=0",
+        "-p",
+        "skip_cnt:=0",
+        "-p",
+        "skip_dis:=0.0"
+      ],
+      "started_utc": "2026-12-09T18:15:18.759073+00:00",
+      "started_elapsed_s": 0.14718423500016797,
+      "returncode": -6,
+      "shutdown_signals": [
+        "SIGINT"
+      ],
+      "exit_observed_utc": "2026-12-09T18:17:28.239151+00:00",
+      "exit_phase": "intentional_shutdown",
+      "wall_s": 129.48008081899752,
+      "termination_signal": "SIGABRT"
+    },
+    "bag_play": {
+      "command": [
+        "ros2",
+        "bag",
+        "play",
+        "$EXPERIMENT_ROOT/data/all_bags",
+        "--rate",
+        "1.0",
+        "--start-paused",
+        "--disable-keyboard-controls",
+        "--wait-for-all-acked",
+        "5000"
+      ],
+      "started_utc": "2026-12-09T18:15:18.759944+00:00",
+      "started_elapsed_s": 0.14805615299701458,
+      "returncode": 0,
+      "shutdown_signals": [],
+      "exit_observed_utc": "2026-12-09T18:17:12.046886+00:00",
+      "exit_phase": "playback",
+      "wall_s": 113.28707692999888
+    }
+  },
+  "events": [
+    {
+      "event": "process_started",
+      "utc": "2026-12-09T18:15:18.757244+00:00",
+      "elapsed_s": 0.14535331599472556,
+      "name": "feature_tracker"
+    },
+    {
+      "event": "process_started",
+      "utc": "2026-12-09T18:15:18.758473+00:00",
+      "elapsed_s": 0.14658290099760052,
+      "name": "vins_estimator"
+    },
+    {
+      "event": "process_started",
+      "utc": "2026-12-09T18:15:18.759077+00:00",
+      "elapsed_s": 0.1471856520001893,
+      "name": "pose_graph"
+    },
+    {
+      "event": "process_started",
+      "utc": "2026-12-09T18:15:18.759949+00:00",
+      "elapsed_s": 0.14805777799483621,
+      "name": "bag_play"
+    },
+    {
+      "event": "endpoints_ready",
+      "utc": "2026-12-09T18:15:19.166818+00:00",
+      "elapsed_s": 0.554931939994276
+    },
+    {
+      "event": "playback_resumed",
+      "utc": "2026-12-09T18:15:19.167616+00:00",
+      "elapsed_s": 0.5557264409944764
+    },
+    {
+      "event": "process_exited",
+      "utc": "2026-12-09T18:17:12.047032+00:00",
+      "elapsed_s": 113.43514349999896,
+      "name": "bag_play",
+      "returncode": 0,
+      "phase": "playback"
+    },
+    {
+      "event": "playback_completed",
+      "utc": "2026-12-09T18:17:12.050845+00:00",
+      "elapsed_s": 113.43897037999704,
+      "returncode": 0
+    },
+    {
+      "event": "drain_finished",
+      "utc": "2026-12-09T18:17:17.121726+00:00",
+      "elapsed_s": 118.5098640859942,
+      "wall_s": 5.069930663004925,
+      "csv_quiet_s": 5.069112119999772,
+      "reason": "csv_quiescence",
+      "queues_proven_empty": false
+    },
+    {
+      "event": "intentional_shutdown_signal",
+      "utc": "2026-12-09T18:17:17.123532+00:00",
+      "elapsed_s": 118.51165017099993,
+      "name": "feature_tracker",
+      "signal": "SIGINT"
+    },
+    {
+      "event": "intentional_shutdown_signal",
+      "utc": "2026-12-09T18:17:17.124791+00:00",
+      "elapsed_s": 118.51291238099657,
+      "name": "vins_estimator",
+      "signal": "SIGINT"
+    },
+    {
+      "event": "intentional_shutdown_signal",
+      "utc": "2026-12-09T18:17:17.125744+00:00",
+      "elapsed_s": 118.5138616319964,
+      "name": "pose_graph",
+      "signal": "SIGINT"
+    },
+    {
+      "event": "intentional_shutdown_signal",
+      "utc": "2026-12-09T18:17:25.158248+00:00",
+      "elapsed_s": 126.54639109799609,
+      "name": "feature_tracker",
+      "signal": "SIGTERM"
+    },
+    {
+      "event": "intentional_shutdown_signal",
+      "utc": "2026-12-09T18:17:28.184201+00:00",
+      "elapsed_s": 129.57234627499565,
+      "name": "feature_tracker",
+      "signal": "SIGKILL"
+    },
+    {
+      "event": "process_exited",
+      "utc": "2026-12-09T18:17:28.236629+00:00",
+      "elapsed_s": 129.624742426,
+      "name": "feature_tracker",
+      "returncode": -9,
+      "phase": "intentional_shutdown"
+    },
+    {
+      "event": "process_exited",
+      "utc": "2026-12-09T18:17:28.238478+00:00",
+      "elapsed_s": 129.62658834499598,
+      "name": "vins_estimator",
+      "returncode": -6,
+      "phase": "intentional_shutdown"
+    },
+    {
+      "event": "process_exited",
+      "utc": "2026-12-09T18:17:28.239161+00:00",
+      "elapsed_s": 129.62727072100097,
+      "name": "pose_graph",
+      "returncode": -6,
+      "phase": "intentional_shutdown"
+    }
+  ],
+  "tracking_failure": false,
+  "shutdown_anomalies": [
+    {
+      "name": "feature_tracker",
+      "returncode": -9,
+      "signals_sent": [
+        "SIGINT",
+        "SIGTERM",
+        "SIGKILL"
+      ],
+      "note": "After intentional stop; not evidence of a playback tracking failure."
+    },
+    {
+      "name": "vins_estimator",
+      "returncode": -6,
+      "signals_sent": [
+        "SIGINT"
+      ],
+      "note": "After intentional stop; not evidence of a playback tracking failure."
+    },
+    {
+      "name": "pose_graph",
+      "returncode": -6,
+      "signals_sent": [
+        "SIGINT"
+      ],
+      "note": "After intentional stop; not evidence of a playback tracking failure."
+    }
+  ],
+  "bag_metadata": {
+    "duration_s": 112.529886822,
+    "message_count": 24757,
+    "starting_time_ns": 1678810394000280932,
+    "note": "Bag storage timestamps, not necessarily sensor header timestamps."
+  },
+  "config": {
+    "baseline_path": "$WORKSPACE/install/config_pkg/share/config_pkg/config/cam2_imu/cam2_imu_config.yaml",
+    "baseline_sha256": "ed8a8d913a8ee315d747e5c3e2ae7b00d14d9983851b71b5dbb4837772152ff5",
+    "effective_path": "results/2026-12-09-merged-bag-baseline/effective_config.yaml",
+    "effective_sha256": "b09fd5ee00a3d123eff8a2e713e9d93c60df3344cc11407f98653fcbb213c3f7",
+    "changed_parameters": [
+      "output_path",
+      "pose_graph_save_path"
+    ]
+  },
+  "environment": {
+    "ROS_DOMAIN_ID": "127",
+    "ROS_LOCALHOST_ONLY": null,
+    "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST",
+    "RMW_IMPLEMENTATION": null,
+    "AMENT_PREFIX_PATH": "$WORKSPACE/install/vins_estimator:$WORKSPACE/install/pose_graph:$WORKSPACE/install/feature_tracker:$WORKSPACE/install/config_pkg:$WORKSPACE/install/camera_model:/opt/ros/jazzy",
+    "ROS_LOG_DIR": "results/2026-12-09-merged-bag-baseline/logs/ros"
+  },
+  "ready_endpoints": [
+    {
+      "topic": "/camera_array/cam2/image_raw",
+      "publisher": "//rosbag2_player",
+      "subscriber": "/feature_tracker/feature_tracker",
+      "type": "sensor_msgs/msg/Image"
+    },
+    {
+      "topic": "/camera_array/cam2/image_raw",
+      "publisher": "//rosbag2_player",
+      "subscriber": "/pose_graph/pose_graph",
+      "type": "sensor_msgs/msg/Image"
+    },
+    {
+      "topic": "/imu/imu_compensated",
+      "publisher": "//rosbag2_player",
+      "subscriber": "/vins_estimator/vins_estimator",
+      "type": "sensor_msgs/msg/Imu"
+    },
+    {
+      "topic": "/feature_tracker/feature",
+      "publisher": "/feature_tracker/feature_tracker",
+      "subscriber": "/vins_estimator/vins_estimator",
+      "type": "sensor_msgs/msg/PointCloud"
+    },
+    {
+      "topic": "/feature_tracker/restart",
+      "publisher": "/feature_tracker/feature_tracker",
+      "subscriber": "/vins_estimator/vins_estimator",
+      "type": "std_msgs/msg/Bool"
+    },
+    {
+      "topic": "/vins_estimator/odometry",
+      "publisher": "/vins_estimator/vins_estimator",
+      "subscriber": "/pose_graph/pose_graph",
+      "type": "nav_msgs/msg/Odometry"
+    },
+    {
+      "topic": "/vins_estimator/keyframe_pose",
+      "publisher": "/vins_estimator/vins_estimator",
+      "subscriber": "/pose_graph/pose_graph",
+      "type": "nav_msgs/msg/Odometry"
+    },
+    {
+      "topic": "/vins_estimator/keyframe_point",
+      "publisher": "/vins_estimator/vins_estimator",
+      "subscriber": "/pose_graph/pose_graph",
+      "type": "sensor_msgs/msg/PointCloud"
+    },
+    {
+      "topic": "/vins_estimator/extrinsic",
+      "publisher": "/vins_estimator/vins_estimator",
+      "subscriber": "/pose_graph/pose_graph",
+      "type": "nav_msgs/msg/Odometry"
+    }
+  ],
+  "resume_service": "/rosbag2_player/resume",
+  "playback_wall_s": 112.88322123100079,
+  "drain": {
+    "wall_s": 5.069930663004925,
+    "csv_quiet_s": 5.069112119999772,
+    "reason": "csv_quiescence",
+    "queues_proven_empty": false
+  },
+  "finished_utc": "2026-12-09T18:17:28.246281+00:00",
+  "experiment_wall_s": 129.63442006399418,
+  "execution_exit_code": 0,
+  "status": "completed_with_shutdown_anomalies",
+  "analysis": {
+    "command": [
+      "/usr/bin/python3",
+      "$EXPERIMENT_ROOT/analyze_run.py",
+      "--run",
+      "results/2026-12-09-merged-bag-baseline"
+    ],
+    "returncode": 0
+  },
+  "total_wall_s": 130.01911410499451,
+  "returncode": 0,
+  "public_export": {
+    "is_public_export": true,
+    "path_normalization": {
+      "$EXPERIMENT_ROOT": "Local directory containing the downloaded data and original experiment utilities.",
+      "$WORKSPACE": "ROS 2 workspace containing the installed VINS packages.",
+      "results/2026-12-09-merged-bag-baseline": "Repository-relative location of this public run export."
+    },
+    "omitted_fields": [
+      "pid",
+      "pgid"
+    ],
+    "preserved_observations": "Recorded numerical observations, timestamps, process return codes, status, shutdown anomalies, and method/environment values are retained. Commands are historical records with normalized paths, not shell-ready reproduction commands.",
+    "effective_config_export_note": "Only output_path and pose_graph_save_path were normalized to /tmp/vins_merged_baseline and /tmp/vins_merged_baseline/ respectively; an English export comment was inserted immediately after %YAML:1.0. Estimator parameters are unchanged. config.baseline_sha256 and config.effective_sha256 are the original recorded hashes, not hashes of the transformed public effective_config.yaml. The exported config is not byte-identical to the original."
+  }
+}

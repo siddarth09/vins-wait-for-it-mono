@@ -1,0 +1,22 @@
+[
+  {
+    "file": "logs/pose_graph.log",
+    "line": 6,
+    "text": "terminate called without an active exception"
+  },
+  {
+    "file": "logs/vins_estimator.log",
+    "line": 1,
+    "text": "[INFO] [1796840118.770596639] []: init begins"
+  },
+  {
+    "file": "logs/vins_estimator.log",
+    "line": 16,
+    "text": "[INFO] [1796840120.643669359] []: Initialization finish!"
+  },
+  {
+    "file": "logs/vins_estimator.log",
+    "line": 6690,
+    "text": "terminate called without an active exception"
+  }
+]

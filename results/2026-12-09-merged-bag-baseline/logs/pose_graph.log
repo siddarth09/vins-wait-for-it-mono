@@ -1,0 +1,6 @@
+vocabulary_file: $WORKSPACE/install/config_pkg/share/config_pkg/support_files/../support_files/brief_k10L6.bin
+loop start load vocabulary
+BRIEF_PATTERN_FILE$WORKSPACE/install/config_pkg/share/config_pkg/support_files/../support_files/brief_pattern.yml
+no previous pose graph
+[INFO] [1796840237.127077355] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+terminate called without an active exception

@@ -1,0 +1,127 @@
+{
+  "run_directory": "results/2026-12-09-merged-bag-baseline",
+  "execution_status": "completed_with_shutdown_anomalies",
+  "playback_state": "completed_full_bag",
+  "requested_duration_s": null,
+  "bag_metadata": {
+    "duration_s": 112.529886822,
+    "message_count": 24757,
+    "starting_time_ns": 1678810394000280932,
+    "note": "Bag storage timestamps, not necessarily sensor header timestamps."
+  },
+  "playback_wall_s": 112.88322123100079,
+  "experiment_wall_s": 129.63442006399418,
+  "tracking_failure_during_playback_or_drain": false,
+  "shutdown_anomalies": [
+    {
+      "name": "feature_tracker",
+      "returncode": -9,
+      "signals_sent": [
+        "SIGINT",
+        "SIGTERM",
+        "SIGKILL"
+      ],
+      "note": "After intentional stop; not evidence of a playback tracking failure."
+    },
+    {
+      "name": "vins_estimator",
+      "returncode": -6,
+      "signals_sent": [
+        "SIGINT"
+      ],
+      "note": "After intentional stop; not evidence of a playback tracking failure."
+    },
+    {
+      "name": "pose_graph",
+      "returncode": -6,
+      "signals_sent": [
+        "SIGINT"
+      ],
+      "note": "After intentional stop; not evidence of a playback tracking failure."
+    }
+  ],
+  "tracking_observed": true,
+  "initialization_log_count": 1,
+  "reset_or_failure_evidence_line_count": 0,
+  "outputs": {
+    "vins_result_no_loop.csv": {
+      "file": "vins_result_no_loop.csv",
+      "exists": true,
+      "pose_count": 1112,
+      "invalid_rows": [],
+      "timestamp_unit": "nanoseconds_since_epoch",
+      "first_timestamp_ns": 1678810395327021312,
+      "last_timestamp_ns": 1678810506427020288,
+      "temporal_span_s": 111.099998976,
+      "path_length_m": 109.37731622312978,
+      "start_end_displacement_m": 33.369635128249456,
+      "maximum_consecutive_step": {
+        "distance_m": 1.2109865981917391,
+        "from_timestamp_ns": 1678810437127021312,
+        "timestamp_ns": 1678810437227021312,
+        "delta_time_s": 0.1,
+        "seconds_since_first_pose": 41.9
+      },
+      "maximum_timestamp_gap_s": 0.100003072,
+      "nonincreasing_timestamp_steps": 0,
+      "coverage_note": "First-to-last output span is not proof of continuous tracking or complete input consumption.",
+      "minimum_timestamp_ns": 1678810395327021312,
+      "maximum_timestamp_ns": 1678810506427020288
+    },
+    "vins_result_loop.csv": {
+      "file": "vins_result_loop.csv",
+      "exists": true,
+      "pose_count": 272,
+      "invalid_rows": [],
+      "timestamp_unit": "nanoseconds_since_epoch",
+      "first_timestamp_ns": 1678810396327021312,
+      "last_timestamp_ns": 1678810506227021568,
+      "temporal_span_s": 109.900000256,
+      "path_length_m": 97.61274548132145,
+      "start_end_displacement_m": 32.84714011823404,
+      "maximum_consecutive_step": {
+        "distance_m": 3.4881212133898107,
+        "from_timestamp_ns": 1678810504527021312,
+        "timestamp_ns": 1678810506227021568,
+        "delta_time_s": 1.700000256,
+        "seconds_since_first_pose": 109.900000256
+      },
+      "maximum_timestamp_gap_s": 2.399999744,
+      "nonincreasing_timestamp_steps": 0,
+      "coverage_note": "First-to-last output span is not proof of continuous tracking or complete input consumption.",
+      "minimum_timestamp_ns": 1678810396327021312,
+      "maximum_timestamp_ns": 1678810506227021568
+    }
+  },
+  "verified_loop_observed": null,
+  "verified_loop_count": null,
+  "optimization_batches": null,
+  "loop_evidence_note": "LOOP_CLOSURE_VERIFIED is an exact accepted-connection marker when present. In this baseline with load_previous_pose_graph=0, 'optimize pose graph' proves a verified findConnection triggered optimization, but a batch can coalesce closures. Absent markers mean not measured, never zero. Nonempty loop CSVs are not loop evidence.",
+  "interpretation": "Distances and consecutive steps describe estimates, not accuracy or error. Reinitialization, coordinate resets, jumps, and pose-graph revisions may make summed path length physically meaningless; totals include such steps without filtering. A large step alone does not establish its cause. There is no ground truth. Temporal coverage uses actual sensor-header nanoseconds from the CSV, not row count/rate.",
+  "evidence": [
+    {
+      "file": "logs/pose_graph.log",
+      "line": 6,
+      "text": "terminate called without an active exception"
+    },
+    {
+      "file": "logs/vins_estimator.log",
+      "line": 1,
+      "text": "[INFO] [1796840118.770596639] []: init begins"
+    },
+    {
+      "file": "logs/vins_estimator.log",
+      "line": 16,
+      "text": "[INFO] [1796840120.643669359] []: Initialization finish!"
+    },
+    {
+      "file": "logs/vins_estimator.log",
+      "line": 6690,
+      "text": "terminate called without an active exception"
+    }
+  ],
+  "plot": {
+    "file": "trajectory.png",
+    "created": true
+  }
+}

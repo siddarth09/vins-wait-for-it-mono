@@ -1,0 +1,17 @@
+{"event": "process_started", "utc": "2026-12-09T18:15:18.757244+00:00", "elapsed_s": 0.14535331599472556, "name": "feature_tracker"}
+{"event": "process_started", "utc": "2026-12-09T18:15:18.758473+00:00", "elapsed_s": 0.14658290099760052, "name": "vins_estimator"}
+{"event": "process_started", "utc": "2026-12-09T18:15:18.759077+00:00", "elapsed_s": 0.1471856520001893, "name": "pose_graph"}
+{"event": "process_started", "utc": "2026-12-09T18:15:18.759949+00:00", "elapsed_s": 0.14805777799483621, "name": "bag_play"}
+{"event": "endpoints_ready", "utc": "2026-12-09T18:15:19.166818+00:00", "elapsed_s": 0.554931939994276}
+{"event": "playback_resumed", "utc": "2026-12-09T18:15:19.167616+00:00", "elapsed_s": 0.5557264409944764}
+{"event": "process_exited", "utc": "2026-12-09T18:17:12.047032+00:00", "elapsed_s": 113.43514349999896, "name": "bag_play", "returncode": 0, "phase": "playback"}
+{"event": "playback_completed", "utc": "2026-12-09T18:17:12.050845+00:00", "elapsed_s": 113.43897037999704, "returncode": 0}
+{"event": "drain_finished", "utc": "2026-12-09T18:17:17.121726+00:00", "elapsed_s": 118.5098640859942, "wall_s": 5.069930663004925, "csv_quiet_s": 5.069112119999772, "reason": "csv_quiescence", "queues_proven_empty": false}
+{"event": "intentional_shutdown_signal", "utc": "2026-12-09T18:17:17.123532+00:00", "elapsed_s": 118.51165017099993, "name": "feature_tracker", "signal": "SIGINT"}
+{"event": "intentional_shutdown_signal", "utc": "2026-12-09T18:17:17.124791+00:00", "elapsed_s": 118.51291238099657, "name": "vins_estimator", "signal": "SIGINT"}
+{"event": "intentional_shutdown_signal", "utc": "2026-12-09T18:17:17.125744+00:00", "elapsed_s": 118.5138616319964, "name": "pose_graph", "signal": "SIGINT"}
+{"event": "intentional_shutdown_signal", "utc": "2026-12-09T18:17:25.158248+00:00", "elapsed_s": 126.54639109799609, "name": "feature_tracker", "signal": "SIGTERM"}
+{"event": "intentional_shutdown_signal", "utc": "2026-12-09T18:17:28.184201+00:00", "elapsed_s": 129.57234627499565, "name": "feature_tracker", "signal": "SIGKILL"}
+{"event": "process_exited", "utc": "2026-12-09T18:17:28.236629+00:00", "elapsed_s": 129.624742426, "name": "feature_tracker", "returncode": -9, "phase": "intentional_shutdown"}
+{"event": "process_exited", "utc": "2026-12-09T18:17:28.238478+00:00", "elapsed_s": 129.62658834499598, "name": "vins_estimator", "returncode": -6, "phase": "intentional_shutdown"}
+{"event": "process_exited", "utc": "2026-12-09T18:17:28.239161+00:00", "elapsed_s": 129.62727072100097, "name": "pose_graph", "returncode": -6, "phase": "intentional_shutdown"}

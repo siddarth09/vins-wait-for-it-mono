@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+install/
+log/
+*.bag
+*.db3
+*.db3-*
+*.mcap
+results/local-runs/

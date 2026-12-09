@@ -1,0 +1,21 @@
+{
+  "source_repository": "https://github.com/dongbo19/VINS-MONO-ROS2",
+  "source_revision": "b83b9b67980b790c6481e75851c5956c80a63e9a",
+  "compatibility_patch_and_calibration": "https://github.com/siddarth09/vins-wait-for-it-mono/blob/main/README.md",
+  "baseline_feature_publication_target_hz": 10,
+  "playback_rate": 1.0,
+  "rviz_enabled": false,
+  "architecture": "aarch64",
+  "kernel": "7.2.12-orbstack-00394-gbecdd6130068",
+  "memory_limit_bytes": 3221225472,
+  "cpu_quota_and_period": "200000 100000",
+  "packages": {
+    "libceres-dev": "2.2.0+dfsg-4.1ubuntu2",
+    "libeigen3-dev": "3.4.0-4build0.1",
+    "libopencv-dev": "4.6.0+dfsg-13.1ubuntu1",
+    "ros-jazzy-rclcpp": "28.1.22-1noble.20260902.143108",
+    "ros-jazzy-rosbag2-transport": "0.26.11-1noble.20260902.231544"
+  },
+  "ground_truth": "Not supplied in this two-topic bag; no accuracy/error claim is validated.",
+  "scope": "One short smoke test and one attempted full baseline playback; no parameter sweep or claim of repeatability."
+}

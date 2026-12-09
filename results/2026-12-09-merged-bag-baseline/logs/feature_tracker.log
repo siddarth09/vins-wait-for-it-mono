@@ -1,0 +1,6 @@
+[INFO] [1796840118.840548231] [feature_tracker.feature_tracker]: Loaded config_file: results/2026-12-09-merged-bag-baseline/effective_config.yaml
+[INFO] [1796840118.840664689] []: config_file: results/2026-12-09-merged-bag-baseline/effective_config.yaml
+[INFO] [1796840118.840789565] [feature_tracker.feature_tracker]: Loaded vins_folder: $WORKSPACE/install/config_pkg/share/config_pkg/config/../
+[INFO] [1796840118.840807815] []: reading paramerter of camera results/2026-12-09-merged-bag-baseline/effective_config.yaml
+[INFO] [1796840237.124922603] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796840245.160884573] [rclcpp]: signal_handler(SIGINT/SIGTERM)
