@@ -1,0 +1,77 @@
+%YAML:1.0
+# VINS-Mono config: camera_array cam2 + /imu/imu_compensated (from Kalibr calib, EECE5554)
+
+#common parameters
+imu_topic: "/imu/imu_compensated"
+image_topic: "/camera_array/cam2/image_raw"
+output_path: "/tmp/vins_output"
+
+#camera calibration (Kalibr pinhole-radtan)
+model_type: PINHOLE
+camera_name: camera
+image_width: 720
+image_height: 540
+distortion_parameters:
+   k1: -2.115326418280e-01
+   k2: 1.735585762515e-01
+   p1: 1.321930248275e-03
+   p2: -8.849967839401e-05
+projection_parameters:
+   fx: 8.907401601962e+02
+   fy: 8.910429525910e+02
+   cx: 3.655319985250e+02
+   cy: 2.792343188447e+02
+
+# Extrinsics camera -> IMU (= inverse of Kalibr T_cam_imu)
+estimate_extrinsic: 0   # 0 trust values below, 1 refine them online, 2 calibrate from scratch
+extrinsicRotation: !!opencv-matrix   # imu^R_cam
+   rows: 3
+   cols: 3
+   dt: d
+   data: [-0.014717448030, -0.002915514159, 0.999887441916, 0.999877234979, 0.005334606125, 0.014732852664, -0.005376959512, 0.999981520707, 0.002836644447]
+extrinsicTranslation: !!opencv-matrix   # imu^t_cam [m]
+   rows: 3
+   cols: 1
+   dt: d
+   data: [0.057462008530, -0.247907160029, -0.003942073229]
+
+#feature tracker parameters
+max_cnt: 150            # max number of features
+min_dist: 30            # min distance between features [px]
+freq: 10                # tracking publish rate [Hz]
+F_threshold: 1.0        # RANSAC threshold [px]
+show_track: 1           # publish /feature_tracker/feature_img
+equalize: 0             # 1 if images are too dark/bright
+fisheye: 0
+
+#optimization parameters
+max_solver_time: 0.04   # [s]
+max_num_iterations: 8
+keyframe_parallax: 10.0 # [px]
+
+#imu parameters (Kalibr imu_params.yaml values x10)
+acc_n: 1.412660e-02
+gyr_n: 7.779710e-04
+acc_w: 1.900570e-04
+gyr_w: 3.317121e-06
+g_norm: 9.81007
+
+#loop closure parameters
+loop_closure: 1
+load_previous_pose_graph: 0
+fast_relocalization: 0
+pose_graph_save_path: "/tmp/vins_output/"
+support_path: "unused"  # pose_graph uses the support_file launch parameter instead
+
+#camera-IMU time offset (image clock + td = IMU clock), Kalibr timeshift_cam_imu
+estimate_td: 1
+td: 0.010900
+
+#rolling shutter parameters
+rolling_shutter: 0
+rolling_shutter_tr: 0
+
+#visualization parameters
+save_image: 1
+visualize_imu_forward: 0
+visualize_camera_size: 0.4
