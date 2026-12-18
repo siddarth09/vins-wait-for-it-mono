@@ -1,0 +1,280 @@
+diff --git a/camera_model/include/camodocal/gpl/EigenQuaternionParameterization.h b/camera_model/include/camodocal/gpl/EigenQuaternionParameterization.h
+index 3d08f0e..a044810 100755
+--- a/camera_model/include/camodocal/gpl/EigenQuaternionParameterization.h
++++ b/camera_model/include/camodocal/gpl/EigenQuaternionParameterization.h
+@@ -1,24 +1,29 @@
+ #ifndef EIGENQUATERNIONPARAMETERIZATION_H
+ #define EIGENQUATERNIONPARAMETERIZATION_H
+ 
+-#include "ceres/local_parameterization.h"
++#include "ceres/manifold.h"
+ 
+ namespace camodocal
+ {
+ 
+-class EigenQuaternionParameterization : public ceres::LocalParameterization
++class EigenQuaternionParameterization : public ceres::Manifold
+ {
+ public:
+     virtual ~EigenQuaternionParameterization() {}
+     virtual bool Plus(const double* x,
+                       const double* delta,
+                       double* x_plus_delta) const;
+-    virtual bool ComputeJacobian(const double* x,
+-                                 double* jacobian) const;
+-    virtual int GlobalSize() const { return 4; }
+-    virtual int LocalSize() const { return 3; }
++    virtual bool PlusJacobian(const double* x,
++                              double* jacobian) const;
++    virtual bool Minus(const double* y, const double* x,
++                       double* y_minus_x) const { return ref_.Minus(y, x, y_minus_x); }
++    virtual bool MinusJacobian(const double* x,
++                               double* jacobian) const { return ref_.MinusJacobian(x, jacobian); }
++    virtual int AmbientSize() const { return 4; }
++    virtual int TangentSize() const { return 3; }
+ 
+ private:
++    ceres::EigenQuaternionManifold ref_;
+     template<typename T>
+     void EigenQuaternionProduct(const T z[4], const T w[4], T zw[4]) const;
+ };
+diff --git a/camera_model/src/calib/CameraCalibration.cc b/camera_model/src/calib/CameraCalibration.cc
+index 682fe07..3a1b118 100755
+--- a/camera_model/src/calib/CameraCalibration.cc
++++ b/camera_model/src/calib/CameraCalibration.cc
+@@ -504,10 +504,10 @@ CameraCalibration::optimize(CameraPtr& camera,
+                                      transformVec.at(i).translationData());
+         }
+ 
+-        ceres::LocalParameterization* quaternionParameterization =
++        ceres::Manifold* quaternionParameterization =
+             new EigenQuaternionParameterization;
+ 
+-        problem.SetParameterization(transformVec.at(i).rotationData(),
++        problem.SetManifold(transformVec.at(i).rotationData(),
+                                     quaternionParameterization);
+     }
+ 
+diff --git a/camera_model/src/gpl/EigenQuaternionParameterization.cc b/camera_model/src/gpl/EigenQuaternionParameterization.cc
+index e97b057..a85508f 100755
+--- a/camera_model/src/gpl/EigenQuaternionParameterization.cc
++++ b/camera_model/src/gpl/EigenQuaternionParameterization.cc
+@@ -33,8 +33,8 @@ EigenQuaternionParameterization::Plus(const double* x,
+ }
+ 
+ bool
+-EigenQuaternionParameterization::ComputeJacobian(const double* x,
+-                                                 double* jacobian) const
++EigenQuaternionParameterization::PlusJacobian(const double* x,
++                                              double* jacobian) const
+ {
+     jacobian[0] =  x[3]; jacobian[1]  =  x[2]; jacobian[2]  = -x[1];  // NOLINT
+     jacobian[3] = -x[2]; jacobian[4]  =  x[3]; jacobian[5]  =  x[0];  // NOLINT
+diff --git a/feature_tracker/launch/vins_feature_tracker.launch.py b/feature_tracker/launch/vins_feature_tracker.launch.py
+index 7560366..a84cf28 100755
+--- a/feature_tracker/launch/vins_feature_tracker.launch.py
++++ b/feature_tracker/launch/vins_feature_tracker.launch.py
+@@ -8,9 +8,10 @@ def generate_launch_description():
+ 
+     config_pkg_path = get_package_share_directory('config_pkg')
+ 
++    # relative to config_pkg/config, e.g. config:=cam2_imu/cam2_imu_config.yaml
++    config_arg = DeclareLaunchArgument('config', default_value='euroc/euroc_config.yaml')
+     config_path = PathJoinSubstitution([
+-        config_pkg_path,
+-        'config/euroc/euroc_config.yaml'
++        config_pkg_path, 'config', LaunchConfiguration('config')
+     ])
+ 
+ 
+@@ -46,6 +47,7 @@ def generate_launch_description():
+     )
+ 
+     return LaunchDescription([
++        config_arg,
+         LogInfo(msg=['[feature tracker launch] config path: ', config_path]),
+         feature_tracker_node,
+         rviz_node
+diff --git a/pose_graph/src/pose_graph.cpp b/pose_graph/src/pose_graph.cpp
+index 282d1c4..025eeca 100755
+--- a/pose_graph/src/pose_graph.cpp
++++ b/pose_graph/src/pose_graph.cpp
+@@ -439,7 +439,7 @@ void PoseGraph::optimize4DoF()
+             ceres::LossFunction *loss_function;
+             loss_function = new ceres::HuberLoss(0.1);
+             //loss_function = new ceres::CauchyLoss(1.0);
+-            ceres::LocalParameterization* angle_local_parameterization =
++            ceres::Manifold* angle_local_parameterization =
+                 AngleLocalParameterization::Create();
+ 
+             list<KeyFrame*>::iterator it;
+diff --git a/pose_graph/src/pose_graph.h b/pose_graph/src/pose_graph.h
+index 3ad11c1..fbab95a 100755
+--- a/pose_graph/src/pose_graph.h
++++ b/pose_graph/src/pose_graph.h
+@@ -100,17 +100,22 @@ class AngleLocalParameterization {
+  public:
+ 
+   template <typename T>
+-  bool operator()(const T* theta_radians, const T* delta_theta_radians,
+-                  T* theta_radians_plus_delta) const {
++  bool Plus(const T* theta_radians, const T* delta_theta_radians,
++            T* theta_radians_plus_delta) const {
+     *theta_radians_plus_delta =
+         NormalizeAngle(*theta_radians + *delta_theta_radians);
+ 
+     return true;
+   }
+ 
+-  static ceres::LocalParameterization* Create() {
+-    return (new ceres::AutoDiffLocalParameterization<AngleLocalParameterization,
+-                                                     1, 1>);
++  template <typename T>
++  bool Minus(const T* y, const T* x, T* y_minus_x) const {
++    *y_minus_x = NormalizeAngle(*y - *x);
++    return true;
++  }
++
++  static ceres::Manifold* Create() {
++    return (new ceres::AutoDiffManifold<AngleLocalParameterization, 1, 1>);
+   }
+ };
+ 
+diff --git a/vins_estimator/launch/euroc.launch.py b/vins_estimator/launch/euroc.launch.py
+index 693fac4..cd6f37b 100755
+--- a/vins_estimator/launch/euroc.launch.py
++++ b/vins_estimator/launch/euroc.launch.py
+@@ -8,9 +8,10 @@ def generate_launch_description():
+ 
+     config_pkg_path = get_package_share_directory('config_pkg')
+ 
++    # relative to config_pkg/config, e.g. config:=cam2_imu/cam2_imu_config.yaml
++    config_arg = DeclareLaunchArgument('config', default_value='euroc/euroc_config.yaml')
+     config_path = PathJoinSubstitution([
+-        config_pkg_path,
+-        'config/euroc/euroc_config.yaml'
++        config_pkg_path, 'config', LaunchConfiguration('config')
+     ])
+ 
+     vins_path = PathJoinSubstitution([
+@@ -55,6 +56,7 @@ def generate_launch_description():
+     )
+ 
+     return LaunchDescription([
++        config_arg,
+         LogInfo(msg=['[vins estimator launch] config path: ', config_path]),
+         LogInfo(msg=['[vins estimator launch] vins path: ', vins_path]),
+         LogInfo(msg=['[vins estimator launch] support path: ', support_path]),
+diff --git a/vins_estimator/src/estimator.cpp b/vins_estimator/src/estimator.cpp
+index 3c504e6..4337df8 100755
+--- a/vins_estimator/src/estimator.cpp
++++ b/vins_estimator/src/estimator.cpp
+@@ -677,13 +677,13 @@ void Estimator::optimization()
+     loss_function = new ceres::CauchyLoss(1.0);
+     for (int i = 0; i < WINDOW_SIZE + 1; i++)
+     {
+-        ceres::LocalParameterization *local_parameterization = new PoseLocalParameterization();
++        ceres::Manifold *local_parameterization = new PoseLocalParameterization();
+         problem.AddParameterBlock(para_Pose[i], SIZE_POSE, local_parameterization);
+         problem.AddParameterBlock(para_SpeedBias[i], SIZE_SPEEDBIAS);
+     }
+     for (int i = 0; i < NUM_OF_CAM; i++)
+     {
+-        ceres::LocalParameterization *local_parameterization = new PoseLocalParameterization();
++        ceres::Manifold *local_parameterization = new PoseLocalParameterization();
+         problem.AddParameterBlock(para_Ex_Pose[i], SIZE_POSE, local_parameterization);
+         if (!ESTIMATE_EXTRINSIC)
+         {
+@@ -771,7 +771,7 @@ void Estimator::optimization()
+     if(relocalization_info)
+     {
+         //printf("set relocalization factor! \n");
+-        ceres::LocalParameterization *local_parameterization = new PoseLocalParameterization();
++        ceres::Manifold *local_parameterization = new PoseLocalParameterization();
+         problem.AddParameterBlock(relo_Pose, SIZE_POSE, local_parameterization);
+         int retrive_feature_index = 0;
+         int feature_index = -1;
+diff --git a/vins_estimator/src/factor/pose_local_parameterization.cpp b/vins_estimator/src/factor/pose_local_parameterization.cpp
+index cb6d944..0a8fca2 100755
+--- a/vins_estimator/src/factor/pose_local_parameterization.cpp
++++ b/vins_estimator/src/factor/pose_local_parameterization.cpp
+@@ -17,7 +17,7 @@ bool PoseLocalParameterization::Plus(const double *x, const double *delta, doubl
+ 
+     return true;
+ }
+-bool PoseLocalParameterization::ComputeJacobian(const double *x, double *jacobian) const
++bool PoseLocalParameterization::PlusJacobian(const double *x, double *jacobian) const
+ {
+     Eigen::Map<Eigen::Matrix<double, 7, 6, Eigen::RowMajor>> j(jacobian);
+     j.topRows<6>().setIdentity();
+@@ -25,3 +25,22 @@ bool PoseLocalParameterization::ComputeJacobian(const double *x, double *jacobia
+ 
+     return true;
+ }
++
++bool PoseLocalParameterization::Minus(const double *y, const double *x, double *y_minus_x) const
++{
++    Eigen::Map<const Eigen::Vector3d> px(x), py(y);
++    Eigen::Map<const Eigen::Quaterniond> qx(x + 3), qy(y + 3);
++    Eigen::Map<Eigen::Vector3d> dp(y_minus_x), dth(y_minus_x + 3);
++    dp = py - px;
++    Eigen::Quaterniond dq = qx.inverse() * qy;
++    if (dq.w() < 0) dq.coeffs() *= -1.0;
++    dth = 2.0 * dq.vec();
++    return true;
++}
++bool PoseLocalParameterization::MinusJacobian(const double *x, double *jacobian) const
++{
++    Eigen::Map<Eigen::Matrix<double, 6, 7, Eigen::RowMajor>> j(jacobian);
++    j.leftCols<6>().setIdentity();
++    j.rightCols<1>().setZero();
++    return true;
++}
+diff --git a/vins_estimator/src/factor/pose_local_parameterization.h b/vins_estimator/src/factor/pose_local_parameterization.h
+index b9d856c..8e122cc 100755
+--- a/vins_estimator/src/factor/pose_local_parameterization.h
++++ b/vins_estimator/src/factor/pose_local_parameterization.h
+@@ -4,10 +4,13 @@
+ #include <ceres/ceres.h>
+ #include "../utility/utility.h"
+ 
+-class PoseLocalParameterization : public ceres::LocalParameterization
++// Ported from ceres::LocalParameterization (removed in Ceres 2.2) to ceres::Manifold.
++class PoseLocalParameterization : public ceres::Manifold
+ {
+     virtual bool Plus(const double *x, const double *delta, double *x_plus_delta) const;
+-    virtual bool ComputeJacobian(const double *x, double *jacobian) const;
+-    virtual int GlobalSize() const { return 7; };
+-    virtual int LocalSize() const { return 6; };
++    virtual bool PlusJacobian(const double *x, double *jacobian) const;
++    virtual bool Minus(const double *y, const double *x, double *y_minus_x) const;
++    virtual bool MinusJacobian(const double *x, double *jacobian) const;
++    virtual int AmbientSize() const { return 7; };
++    virtual int TangentSize() const { return 6; };
+ };
+diff --git a/vins_estimator/src/initial/initial_sfm.cpp b/vins_estimator/src/initial/initial_sfm.cpp
+index 6fbcc17..5a92035 100755
+--- a/vins_estimator/src/initial/initial_sfm.cpp
++++ b/vins_estimator/src/initial/initial_sfm.cpp
+@@ -231,7 +231,7 @@ bool GlobalSFM::construct(int frame_num, Quaterniond* q, Vector3d* T, int l,
+ */
+ 	//full BA
+ 	ceres::Problem problem;
+-	ceres::LocalParameterization* local_parameterization = new ceres::QuaternionParameterization();
++	ceres::Manifold* local_parameterization = new ceres::QuaternionManifold();
+ 	//cout << " begin full BA " << endl;
+ 	for (int i = 0; i < frame_num; i++)
+ 	{
+diff --git a/vins_estimator/src/utility/visualization.cpp b/vins_estimator/src/utility/visualization.cpp
+index 4592023..ea90c1c 100755
+--- a/vins_estimator/src/utility/visualization.cpp
++++ b/vins_estimator/src/utility/visualization.cpp
+@@ -165,7 +165,7 @@ void pubOdometry(const Estimator &estimator, const std_msgs::msg::Header &header
+         ofstream foutC(VINS_RESULT_PATH, ios::app);
+         foutC.setf(ios::fixed, ios::floatfield);
+         foutC.precision(0);
+-        foutC << header.stamp.sec + header.stamp.nanosec * (1e-9) << ",";
++        foutC << (header.stamp.sec * 1e9 + header.stamp.nanosec) << ",";  // ns, matches upstream VINS-Mono
+         foutC.precision(5);
+         foutC << estimator.Ps[WINDOW_SIZE].x() << ","
+               << estimator.Ps[WINDOW_SIZE].y() << ","

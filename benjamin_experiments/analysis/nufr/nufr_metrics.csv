@@ -1,0 +1,38 @@
+Metric,Value,Unit
+Bag duration,112.529886822,s
+Playback rate,0.5,x
+Local VIO poses,1112,poses
+Pose graph poses,277,poses
+Local VIO duration,111.099998976,s
+Pose graph duration,110,s
+Local VIO span / bag duration,98.7293261493617,%
+First local output relative to bag start,1.32674048,s
+Last local output to bag end,0.103147365999988,s
+Local median output interval,0.100000000000001,s
+Local average output rate,10.0000000921692,Hz
+Local maximum output gap,0.100003072000007,s
+Local gaps greater than 0.2 s,0,gaps
+Graph median keyframe interval,0.200000000000001,s
+Graph maximum keyframe interval,2.69999974400001,s
+Local full path length,93.751091084685,m
+Graph full path length,80.4546614624454,m
+Local full start-to-end displacement,27.7922029338446,m
+Graph full start-to-end displacement,27.4345489126557,m
+Local vertical range,0.30982,m
+Graph vertical range,0.30527,m
+Local vertical RMS change from first pose,0.0713678111204113,m
+Mean estimated speed (pose samples),0.720803683626655,m/s
+Maximum estimated speed,2.00169174097812,m/s
+Common poses,277,poses
+Matched graph poses,100,%
+Common duration,110,s
+Maximum timestamp mismatch,2.5600000697068e-07,s
+Local matched path length,80.8926114166665,m
+Graph matched path length,80.4546614624454,m
+Local matched start-to-end displacement,27.4397562287805,m
+Graph matched start-to-end displacement,27.4345489126557,m
+Mean local/graph separation,0.00910676193460946,m
+Median local/graph separation,0.00364425575392408,m
+RMS local/graph separation,0.0195332714120744,m
+Maximum local/graph separation,0.17272071155481,m
+Final common-pose separation,0.000145602197786198,m
